@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c7ebf7">
+<link rel="icon" href="data:,">
+<title>晴日战线 · 草甸巡逻队</title>
+<style>
+:root{color-scheme:light;--ink:#243e36;--muted:#526a5c;--paper:#fffdf0;--lime:#d8f16b;--green:#415e43;--red:#df6047;font:15px/1.45 system-ui,'Microsoft YaHei',sans-serif}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#c7ebf7;color:var(--ink);touch-action:none;overscroll-behavior:none}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #227b89;outline-offset:4px}[hidden]{display:none!important}#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#hud{position:fixed;inset:0;pointer-events:none;user-select:none;--edge:clamp(12px,2.4vw,36px)}.top,.bottom{position:absolute;left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.top{top:max(var(--edge),env(safe-area-inset-top))}.bottom{bottom:max(var(--edge),env(safe-area-inset-bottom));align-items:flex-end}.tag,.tile,.mapcard,.health,.hints,#notice{background:#fffdefea;border:1px solid #fff9;border-radius:15px;box-shadow:0 4px 0 #34483128,0 6px 24px #29453215}.tag{padding:9px 13px;display:flex;align-items:center;gap:9px;font-weight:900}.tag i{font-style:normal;background:var(--lime);padding:2px 6px;border-radius:7px}.tag small,.tile small,.eyebrow,.mapcard small,.health small{display:block;color:var(--muted);font-weight:850;font-size:10px;letter-spacing:.13em}.stats{display:flex;gap:6px}.tile{min-width:76px;padding:7px 10px}.tile b{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.04}.mapcard{position:absolute;right:var(--edge);top:calc(max(var(--edge),env(safe-area-inset-top)) + 68px);width:139px;padding:8px}.mapcard canvas{width:100%;display:block;border-radius:9px}.maplabel{display:flex;justify-content:space-between;align-items:center;padding:5px 2px 0}.maplabel b{font-size:11px;font-variant-numeric:tabular-nums}.health{width:min(230px,48vw);padding:9px 12px}.health div:first-child{display:flex;justify-content:space-between;align-items:center}.bar{height:9px;border-radius:20px;background:#d9dfc9;margin-top:5px;overflow:hidden}.bar span{display:block;height:100%;background:#79b74c;transition:width .14s linear}.bar span.low{background:var(--red)}.hints{padding:7px 10px;color:var(--muted);font-size:11px;font-weight:750}.hints button{pointer-events:auto;background:none;border:0;padding:4px;font-weight:900}.touch-pause{position:absolute;top:calc(max(var(--edge),env(safe-area-inset-top)) + 222px);right:var(--edge);pointer-events:auto;border:1px solid #fff;border-radius:10px;background:#fffdefdf;font-weight:900;padding:5px 10px;display:none}#reticle,#marker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px}#reticle i{position:absolute;inset:0;transform:rotate(calc(var(--i)*90deg))}#reticle i:before{content:'';position:absolute;left:14px;top:2px;width:2px;height:7px;border-radius:3px;background:white;box-shadow:0 0 2px 1px #283b32aa}#marker{font-size:34px;text-align:center;line-height:26px;font-weight:900;color:#fff4ab;text-shadow:0 1px 5px #663524;opacity:0}#marker.on{opacity:1}#marker.down{color:#ff7959}#damage{position:absolute;inset:0;box-shadow:inset 0 0 90px 20px #ec543c;opacity:0}#notice{position:absolute;top:19%;left:50%;transform:translateX(-50%);padding:5px 14px;font-weight:900;white-space:nowrap}#notice.warn{color:#9a301e;background:#fff0d6}#touchpad,#fire{display:none;pointer-events:auto;position:absolute;bottom:calc(max(var(--edge),env(safe-area-inset-bottom)) + 60px);touch-action:none}#touchpad{left:var(--edge);width:105px;height:105px;border:2px solid #fff8;border-radius:50%;background:#364d4477}#stick{position:absolute;inset:30px;border-radius:50%;background:#fffce2c9;box-shadow:0 3px 0 #0002}#fire{right:var(--edge);width:76px;height:76px;border:2px solid #fff8;border-radius:50%;background:#fff0ad;color:#4d4327;box-shadow:0 4px 0 #63492956;font-weight:950}#fire.pressed{background:#ffbf69;transform:translateY(3px)}.touch #touchpad,.touch #fire,.touch .touch-pause{display:block}.touch .hints{display:none}
+#overlay{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:linear-gradient(125deg,#d9f3f5b5,#58794a4f);backdrop-filter:blur(4px)}.card{width:min(560px,100%);background:var(--paper);border:2px solid white;padding:clamp(18px,4vw,38px);border-radius:29px;box-shadow:0 9px 0 #39543b40,0 22px 75px #29453245;position:relative}.badge{display:inline-block;background:var(--lime);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:950;letter-spacing:.14em}.sun{float:right;width:60px;height:60px;border-radius:50%;background:#ffd878;display:grid;place-items:center;font-size:29px;transform:rotate(12deg);box-shadow:4px 4px 0 #f4edbb}.card h1{font-size:clamp(37px,8vw,69px);line-height:1;margin:13px 0 7px;letter-spacing:-.06em}.card h2{margin:0;font-size:15px;letter-spacing:.14em;color:var(--muted)}.card p{margin:13px 0;color:var(--muted);font-weight:600}.controls{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.controls span{background:#ecf0dd;border-radius:7px;padding:4px 7px;font-size:11px;font-weight:850}.card button{background:var(--lime);border:1px solid #587946;border-radius:11px;padding:9px 17px;font-weight:950;box-shadow:0 3px 0 #537847;margin-top:3px}.card button:not(:disabled):hover{background:#e8ff8e}.card button:disabled{opacity:.55;cursor:wait}.foot{display:block;margin-top:9px;color:#526a5c;font-size:11px}.touch .desk,.mobile{display:none}.touch .mobile{display:contents}
+@media(max-width:600px){.top{gap:4px}.tile{min-width:47px;padding:6px}.tile b{font-size:17px}.tag{font-size:12px;padding:6px 7px;gap:4px}.tag small{font-size:8px}.mapcard{width:100px;top:calc(max(var(--edge),env(safe-area-inset-top)) + 54px);padding:5px}.touch-pause{top:calc(max(var(--edge),env(safe-area-inset-top)) + 170px)}#notice{top:29%;font-size:12px}}@media(max-height:500px){.card{padding:13px 20px}.card h1{font-size:37px}.card p,.controls{margin:7px 0}.mapcard{width:92px;top:calc(max(var(--edge),env(safe-area-inset-top)) + 55px)}.touch-pause{top:calc(max(var(--edge),env(safe-area-inset-top)) + 165px)}#touchpad{width:82px;height:82px}#stick{inset:23px}#fire{width:65px;height:65px}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="晴日战线游戏场景"></canvas>
+<div id="hud" hidden>
+  <div id="damage"></div>
+  <div class="top"><div class="tag"><i>☀</i><div>晴日战线<small>MEADOW PATROL</small></div></div><div class="stats">
+    <div class="tile"><small>积分</small><b id="score">0000</b></div><div class="tile"><small>击败</small><b id="kills">00</b></div><div class="tile"><small>剩余</small><b id="left">24</b></div>
+  </div></div>
+  <div class="mapcard"><canvas id="map" width="240" height="240" aria-label="安全区小地图"></canvas><div class="maplabel"><small id="zoneLabel">安全区</small><b id="timer">0:25</b></div></div>
+  <button class="touch-pause" id="touchPause" aria-label="暂停">Ⅱ</button>
+  <div id="notice" hidden></div><div id="reticle" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div><div id="marker" aria-hidden="true">×</div>
+  <div class="bottom"><div class="health"><div><small>❤ 生命值</small><b id="hp">100</b></div><div class="bar"><span id="hpbar"></span></div></div><div class="hints">WASD 移动 · 拖动 / 移动鼠标瞄准 · 左键开火 · <button id="lock">锁定鼠标</button> · ESC 释放 / 暂停</div></div>
+  <div id="touchpad" aria-label="移动摇杆"><div id="stick"></div></div><button id="fire" aria-label="开火">开火</button>
+</div>
+<div id="overlay"><main class="card">
+  <div class="sun" aria-hidden="true">✦</div><span class="badge">单人演习 · 01</span>
+  <h1 id="title">晴日战线</h1><h2 id="sub">草甸巡逻队 / MEADOW PATROL</h2>
+  <p id="desc">风和日丽，但训练机器人可没在放假。借助草甸上的掩体，留在安全区里，击败 24 个机器人。</p>
+  <div class="controls"><div class="desk"><span>WASD 移动</span> <span>鼠标双轴瞄准</span> <span>左键开火</span> <span>ESC 释放 / 暂停</span></div><div class="mobile"><span>左侧摇杆移动</span><span>右侧滑动瞄准</span><span>开火按钮</span></div></div>
+  <button id="start" disabled>正在载入…</button><small class="foot" id="foot">需要联网加载 Three.js · 无需安装</small>
+</main></div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const urls=['https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js','https://unpkg.com/three@0.160.1/build/three.module.js'];
+try {
+  let T;
+  for(const url of urls){try{T=await import(url);break}catch{}}
+  if(!T)throw new Error('未能下载 Three.js，请检查网络后刷新。');
+  boot(T);
+}catch(err){$('start').textContent='载入失败';$('desc').textContent='未能启动：'+err.message;$('foot').textContent='请检查网络，并确认浏览器已启用 WebGL。';console.error(err)}
+
+function boot(T){
+  const canvas=$('world'), scene=new T.Scene(), sky=0xc6ebf7;
+  scene.background=new T.Color(sky);scene.fog=new T.Fog(sky,57,171);
+  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+  const cam=new T.PerspectiveCamera(67,1,.04,240);cam.rotation.order='YXZ';scene.add(cam);
+  scene.add(new T.HemisphereLight(0xfffcf1,0x829e62,2));
+  const sun=new T.DirectionalLight(0xfff0cc,2.1);sun.position.set(-45,65,35);scene.add(sun);
+  const mat=(color)=>new T.MeshStandardMaterial({color,roughness:.96,flatShading:true});
+  const pal={leaf:mat(0x5eaa55),leaf2:mat(0x87be51),pine:mat(0x438760),wood:mat(0x9b6946),crate:mat(0xb88854),trim:mat(0xf0c47e),chalk:mat(0xfff6d2),steel:mat(0x39534a),mint:mat(0x6da996),orange:mat(0xec7449),pink:mat(0xf29d72),belly:mat(0xffc991),rock:mat(0x87a793),hill:mat(0x88af79)};
+  const boxGeo=new T.BoxGeometry(1,1,1),ballGeo=new T.IcosahedronGeometry(1,0),roundGeo=new T.IcosahedronGeometry(1,1),tubeGeo=new T.CylinderGeometry(.76,1,1,7),coneGeo=new T.ConeGeometry(1,1,7),discGeo=new T.CircleGeometry(1,14);
+  function mesh(parent,g,m,x,y,z,sx=1,sy=sx,sz=sx){const a=new T.Mesh(g,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
+  const box=(p,m,x,y,z,w,h,d)=>mesh(p,boxGeo,m,x,y,z,w,h,d);
+  const shadeMat=new T.MeshBasicMaterial({color:0x344c31,transparent:true,opacity:.18,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
+  function shade(x,z,w,d,y=.026){const a=mesh(scene,discGeo,shadeMat,x,y,z,w,d,1);a.rotation.x=-Math.PI/2;return a}
+  let seed=41277;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  const rand=(a,b)=>a+(b-a)*rnd(), clamp=(n,a,b)=>Math.max(a,Math.min(n,b)), size=76, count=24, eye=1.73;
+  const cover=[];
+  function collider(x,z,w,h,d){cover.push({x,z,w:w*.5,d:d*.5,box:new T.Box3(new T.Vector3(x-w/2,0,z-d/2),new T.Vector3(x+w/2,h,z+d/2))})}
+  function blocked(x,z,r){return Math.abs(x)>size-r||Math.abs(z)>size-r||cover.some(o=>Math.abs(x-o.x)<o.w+r&&Math.abs(z-o.z)<o.d+r)}
+  const ground=new T.PlaneGeometry(390,390,78,78);ground.rotateX(-Math.PI/2);
+  const gc=[],base=new T.Color(),gp=ground.getAttribute('position');for(let i=0;i<gp.count;i++){
+    const x=gp.getX(i),z=gp.getZ(i), trail=Math.min(Math.abs(x-5*Math.sin(z*.09)),Math.abs(z+29-4*Math.sin(x*.07)));
+    base.setHex(trail<3.8?0xc6b884:0x9dbd64);base.offsetHSL(rand(-.012,.013),rand(-.045,.035),rand(-.028,.028));gc.push(base.r,base.g,base.b);
+  }ground.setAttribute('color',new T.Float32BufferAttribute(gc,3));scene.add(new T.Mesh(ground,new T.MeshStandardMaterial({vertexColors:true,roughness:1})));
+  function crate(x,z,w,h,d){const a=new T.Group();a.position.set(x,0,z);scene.add(a);box(a,pal.crate,0,h/2,0,w,h,d);for(const xx of [-1,1])for(const zz of [-1,1])box(a,pal.trim,xx*(w/2-.08),h/2,zz*(d/2-.08),.17,h+.045,.17);for(const yy of [.17,h-.17]){for(const zz of [-1,1])box(a,pal.trim,0,yy,zz*d/2,w,.15,.10);for(const xx of [-1,1])box(a,pal.trim,xx*w/2,yy,0,.10,.15,d)}collider(x,z,w,h,d);shade(x+.4,z+.25,w*.72,d*.72)}
+  function tree(x,z,s,pine){shade(x+.55,z+.28,2.05*s,1.66*s);mesh(scene,tubeGeo,pal.wood,x,1.42*s,z,.34*s,2.84*s,.34*s);collider(x,z,.58*s,2.85*s,.58*s);if(pine){mesh(scene,coneGeo,pal.pine,x,3.54*s,z,1.94*s,3.7*s,1.94*s);mesh(scene,coneGeo,pal.leaf,x,4.92*s,z,1.42*s,3.07*s,1.42*s)}else{mesh(scene,roundGeo,pal.leaf,x,3.75*s,z,2.02*s,2.13*s,1.85*s);mesh(scene,ballGeo,pal.leaf2,x+.78*s,4.62*s,z-.23*s,1.38*s)}}
+  for(const [x,z,w,h,d] of [[-5,17,3.7,1.45,2.4],[5,11,3.3,1.85,2.5],[-10,7,3,2.6,3],[12,22,4.5,2,2.6],[1,-10,5.4,2.45,2.3],[-13,-11,3,1.5,2.5]])crate(x,z,w,h,d);
+  for(let i=0;i<102;i++){const x=rand(-74,74),z=rand(-74,74);if((Math.abs(x)<15&&z>-13&&z<31)||blocked(x,z,3)||Math.abs(x-5*Math.sin(z*.09))<4)continue;i%3===0?crate(x,z,rand(1.7,4.7),rand(1.1,2.6),rand(1.7,3.4)):tree(x,z,rand(.75,1.35),i%3===1)}
+  for(let i=0;i<34;i++){const a=i/34*Math.PI*2,r=rand(93,143);mesh(scene,roundGeo,pal.hill,Math.sin(a)*r,-2,Math.cos(a)*r,rand(12,25),rand(9,24),rand(11,24));}
+  // Batch opaque scenery by geometry and material; the colliders stay independent.
+  const scenery=new Map();scene.updateMatrixWorld(true);scene.traverse(o=>{if(o.isMesh&&!o.material.transparent){const key=o.geometry.id+':'+o.material.id;if(!scenery.has(key))scenery.set(key,[]);scenery.get(key).push(o)}});
+  for(const list of scenery.values()){if(list.length<2)continue;const first=list[0],batch=new T.InstancedMesh(first.geometry,first.material,list.length);list.forEach((o,i)=>{batch.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});scene.add(batch)}
+  const clouds=new T.Group(),cloudMat=new T.MeshBasicMaterial({color:0xf5fbff});scene.add(clouds);
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2,x=Math.sin(a)*rand(65,121),z=Math.cos(a)*rand(65,121),y=rand(28,45);for(let n=0;n<3;n++)mesh(clouds,roundGeo,cloudMat,x+(n-1)*4,y+rand(-1,1),z+rand(-2,2),rand(4,8),rand(1.5,3.8),rand(2,5));}
+  const flower=new T.InstancedMesh(ballGeo,mat(0xffe994),470), blades=new T.InstancedMesh(coneGeo,mat(0x739f52),1100), temp=new T.Object3D();
+  function scatter(inst,bl){for(let i=0;i<inst.count;i++){let x,z;do{x=rand(-75,75);z=rand(-75,75)}while(blocked(x,z,.1)||Math.abs(x-5*Math.sin(z*.09))<2.1);const h=bl?rand(.19,.52):rand(.065,.13);temp.position.set(x,h*.49,z);temp.rotation.set(bl?.2:0,rand(0,6.3),bl?rand(-.25,.25):0);temp.scale.set(bl?.12:h,h,bl?.085:h);temp.updateMatrix();inst.setMatrixAt(i,temp.matrix)}scene.add(inst)}scatter(flower,false);scatter(blades,true);
+  const ringMat=new T.MeshBasicMaterial({color:0x41e0f4,side:T.DoubleSide,transparent:true,opacity:.85,depthWrite:false});
+  const ring=mesh(scene,new T.RingGeometry(.992,1,128),ringMat,0,.048,0);ring.rotation.x=-Math.PI/2;
+  const wall=mesh(scene,new T.CylinderGeometry(1,1,1,96,1,true),new T.MeshBasicMaterial({color:0x65e5ff,transparent:true,opacity:.12,side:T.DoubleSide,depthWrite:false}),0,2.4,0,1,4.8,1);
+  const blaster=new T.Group();cam.add(blaster);box(blaster,pal.steel,0,-.015,0,.19,.16,.50);box(blaster,pal.mint,0,.018,-.133,.21,.115,.39);box(blaster,pal.belly,0,-.025,-.404,.135,.13,.19);box(blaster,pal.steel,0,.086,-.27,.048,.045,.045);box(blaster,pal.chalk,.12,-.16,.11,.14,.15,.25).rotation.x=.29;box(blaster,pal.chalk,-.11,-.11,-.16,.13,.12,.19);
+  const muzzle=mesh(blaster,ballGeo,new T.MeshBasicMaterial({color:0xffe588}),0,-.015,-.55,.105,.094,.27);muzzle.visible=false;
+  const enemies=[], shots=[], sparks=[], hitParts=[];const ray=new T.Ray(), aim=new T.Raycaster(), v0=new T.Vector3(),v1=new T.Vector3(),zero=new T.Vector2(), up=new T.Vector3(0,1,0);
+  const shotMat=new T.MeshBasicMaterial({color:0xffb35d}), sparkMat=new T.MeshBasicMaterial({color:0xffed86});
+  const initial=[[-.1,14.4],[7,4],[-7,1],[13,1],[-14,20],[18,26],[-18,4],[12,-12],[-5,-20],[5,-23],[-22,-16],[25,-3]];
+  function robot(x,z,i){
+    const root=new T.Group(),g=new T.Group();root.add(g);root.position.set(x,0,z);scene.add(root);
+    const shadow=shade(x,z,.78,.58,.033), armor=i%3===1?pal.pink:pal.orange;
+    box(g,pal.steel,0,.88,0,.94,.89,.58);box(g,armor,0,.94,.205,1.02,.66,.30);box(g,pal.belly,0,.93,.369,.43,.32,.055);
+    const helmet=mesh(g,roundGeo,armor,0,1.66,0,.59,.53,.52);box(g,pal.steel,0,1.65,.412,.81,.26,.17);
+    for(const s of [-1,1]){box(g,pal.chalk,s*.16,1.65,.51,.085,.071,.028);box(g,pal.steel,s*.245,.27,0,.26,.55,.31);box(g,armor,s*.242,.126,.09,.32,.20,.43);box(g,armor,s*.59,1.03,0,.21,.51,.27)}
+    box(g,pal.steel,.53,1.06,.36,.19,.18,.55);box(g,pal.belly,.53,1.06,.66,.16,.16,.13);
+    box(g,pal.steel,.26,2.12,0,.05,.22,.05);mesh(g,ballGeo,pal.belly,.26,2.25,0,.09);
+    const light=mesh(g,ballGeo,sparkMat,.53,1.06,.78,.095);light.visible=false;
+    const e={root,g,shadow,helmet,light,hp:3,cool:2+i%8*.36,wind:0,stuck:0,side:i%2?1:-1,phase:i*2.1,parts:[],flash:0};
+    g.traverse(o=>{if(o.isMesh&&o!==light){o.userData.enemy=e;e.parts.push(o);hitParts.push(o)}});enemies.push(e);
+  }
+  let mode='ready',yaw=0,pitch=0,hp=100,kills=0,score=0,elapsed=0,radius=70,delay=0,kick=0,hitTime=0,damage=0,msg=0,mapClock=0,last=performance.now(),mouseFire=false,touchFire=null,drag=null,lookTouch=null,joy=null,jx=0,jy=0,mute=false;
+  const keys=new Set(), input=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+  function resize(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?75:67;cam.updateProjectionMatrix()}
+  addEventListener('resize',resize);resize();
+  const mq=matchMedia('(pointer:coarse)');let touch=mq.matches;function touchUI(active){touch=active;document.body.classList.toggle('touch',active)}touchUI(touch);mq.addEventListener('change',e=>touchUI(e.matches));
+  let ac,noise;
+  function unlockAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac){ac=new C();noise=ac.createBuffer(1,Math.floor(ac.sampleRate*.16),ac.sampleRate);const data=noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1}if(ac.state==='suspended')ac.resume().catch(()=>{})}catch{}}
+  function sound(kind){if(!ac||ac.state!=='running'||mute)return;const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);const o=ac.createOscillator(), cfg={shot:[155,55,.10,.16,'triangle'],hit:[720,350,.095,.16,'triangle'],down:[380,940,.20,.15,'sine'],hurt:[100,47,.16,.12,'triangle']}[kind];o.type=cfg[4];o.frequency.setValueAtTime(cfg[0],t);o.frequency.exponentialRampToValueAtTime(cfg[1],t+cfg[2]);g.gain.setValueAtTime(cfg[3],t);g.gain.exponentialRampToValueAtTime(.001,t+cfg[2]);o.connect(g);o.start(t);o.stop(t+cfg[2]);if(kind==='shot'){const n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=noise;f.type='lowpass';f.frequency.value=1080;n.connect(f).connect(g);n.start(t);n.stop(t+.075)}}
+  function msgShow(text,warn=false){const n=$('notice');n.textContent=text;n.classList.toggle('warn',warn);n.hidden=false;msg=1.1}
+  function damagePlayer(n,zone=false){hp=Math.max(0,hp-n);damage=Math.max(damage,zone?.34:.95);if(!zone)sound('hurt')}
+  function rotate(dx,dy){yaw-=dx*.00265;pitch=clamp(pitch-dy*.00265,-1.43,1.43);cam.rotation.set(pitch,yaw,0)}
+  function wallHit(origin,dir,range){ray.set(origin,dir);let first=range;for(const c of cover){if(ray.intersectBox(c.box,v0)){const d=v0.distanceTo(origin);if(d<first)first=d}}return first}
+  function puff(at,n=7){for(let i=0;i<n;i++){const p=mesh(scene,ballGeo,sparkMat,at.x,at.y,at.z,rand(.035,.1));sparks.push({p,v:new T.Vector3(rand(-3,3),rand(.5,4),rand(-3,3)),t:rand(.19,.42)})}}
+  function dropRobot(e){scene.remove(e.root,e.shadow);enemies.splice(enemies.indexOf(e),1);for(const p of e.parts)hitParts.splice(hitParts.indexOf(p),1)}
+  function fire(){if(mode!=='play'||delay>0)return;delay=.205;kick=1;sound('shot');cam.updateMatrixWorld(true);aim.setFromCamera(zero,cam);const rayDir=aim.ray.direction, origin=aim.ray.origin,range=wallHit(origin,rayDir,85);aim.far=range;const hit=aim.intersectObjects(hitParts,false)[0];if(hit){const e=hit.object.userData.enemy,head=e.helmet===hit.object;e.hp-=head?2:1;e.flash=.14;score+=head?30:15;hitTime=.19;$('marker').classList.add('on');$('marker').classList.toggle('down',e.hp<=0);puff(hit.point);if(e.hp<=0){puff(hit.point,10);dropRobot(e);kills++;score+=100;msgShow('＋100 · 机器人下线');sound('down');if(!enemies.length)end(true)}else sound('hit')}else if(range<85){puff(v1.copy(origin).addScaledVector(rayDir,range-.04),4)}}
+  function walk(o,dx,dz,r){let ok=false;if(!blocked(o.x+dx,o.z,r)){o.x+=dx;ok=true}if(!blocked(o.x,o.z+dz,r)){o.z+=dz;ok=true}return ok}
+  function move(dt){let x=jx+(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0),z=jy+(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0);const len=Math.max(1,Math.hypot(x,z));x/=len;z/=len;walk(cam.position,(x*Math.cos(yaw)+z*Math.sin(yaw))*9*dt,(z*Math.cos(yaw)-x*Math.sin(yaw))*9*dt,.43);cam.position.y=eye+Math.hypot(x,z)*Math.sin(elapsed*13)*.033}
+  function throwShot(e){const a=new T.Vector3(.53,1.07,.75).applyMatrix4(e.g.matrixWorld);const b=new T.Vector3(cam.position.x+rand(-.68,.68),1.25,cam.position.z+rand(-.68,.68));const d=b.sub(a).normalize();const p=mesh(scene,tubeGeo,shotMat,a.x,a.y,a.z,.075,.58,.075);p.quaternion.setFromUnitVectors(up,d);shots.push({p,d,t:1.55})}
+  function updateBots(dt){for(const e of enemies){const p=e.root.position,dx=cam.position.x-p.x,dz=cam.position.z-p.z,dist=Math.hypot(dx,dz)||.01,angle=Math.atan2(dx,dz);e.root.rotation.y=angle;e.cool-=dt;e.flash=Math.max(0,e.flash-dt);e.g.position.y=Math.sin(elapsed*7+e.phase)*.045;e.g.scale.setScalar(e.flash>0?1.055:1);e.light.visible=e.wind>0;
+    const active=dist<38, outside=Math.hypot(p.x,p.z)>radius-3;
+    if(e.wind>0){e.wind-=dt;if(e.wind<=0){e.root.updateMatrixWorld(true);throwShot(e);e.cool=rand(2.2,3.8)}continue}
+    if(active&&e.cool<=0){const muzzlePos=new T.Vector3(p.x,1.11,p.z).addScaledVector(v1.set(dx/dist,0,dz/dist),.85);const to=v1.copy(cam.position).sub(muzzlePos);to.y-=.40;const dist3=to.length();if(wallHit(muzzlePos,to.normalize(),dist3)>=dist3)e.wind=.55;else e.cool=.32}
+    if((active&&dist>11)||outside){const chase=!outside||dist<8,bx=chase?dx:-p.x,bz=chase?dz:-p.z,sign=chase&&dist<14?-1:1,theta=Math.atan2(bx,bz)+e.side*(e.stuck>.10?1.2:.26)+(sign<0?1.4*e.side:0);const s=(outside?4:2.55)*dt;const ox=p.x,oz=p.z;walk(p,Math.sin(theta)*s,Math.cos(theta)*s,.56);if(Math.hypot(p.x-ox,p.z-oz)<s*.38)e.stuck+=dt;else e.stuck=Math.max(0,e.stuck-dt*.42);if(e.stuck>.57){e.stuck=.18;e.side*=-1}}
+    e.shadow.position.set(p.x,.033,p.z);
+  }}
+  function effects(dt){for(let i=shots.length-1;i>=0;i--){const o=shots[i],p=o.p.position,step=25*dt,wallDist=wallHit(p,o.d,step);const dx=cam.position.x-p.x,dz=cam.position.z-p.z, len=o.d.x*o.d.x+o.d.z*o.d.z||1, t=clamp((dx*o.d.x+dz*o.d.z)/len,0,wallDist);const hit=Math.hypot(dx-o.d.x*t,dz-o.d.z*t)<.53&&p.y+o.d.y*t>.38&&p.y+o.d.y*t<2.03;o.t-=dt;if(hit||wallDist<step||o.t<=0||p.y<.03){if(hit)damagePlayer(6);scene.remove(o.p);shots.splice(i,1)}else p.addScaledVector(o.d,step)}
+    for(let i=sparks.length-1;i>=0;i--){const o=sparks[i];o.t-=dt;if(o.t<=0){scene.remove(o.p);sparks.splice(i,1)}else{o.v.y-=12*dt;o.p.position.addScaledVector(o.v,dt)}}
+  }
+  const map=$('map').getContext('2d');
+  function updateMap(){const k=1.47;map.fillStyle='#a5be7f';map.fillRect(0,0,240,240);map.save();map.translate(120,120);map.scale(k,k);map.fillStyle='#647d58';map.globalAlpha=.52;for(const c of cover)map.fillRect(c.x-c.w,c.z-c.d,Math.max(1,c.w*2),Math.max(1,c.d*2));map.globalAlpha=1;map.beginPath();map.rect(-83,-83,166,166);map.arc(0,0,radius,0,Math.PI*2,true);map.fillStyle='#2e596261';map.fill('evenodd');map.beginPath();map.arc(0,0,radius,0,Math.PI*2);map.strokeStyle='#e3ffff';map.lineWidth=1.6;map.stroke();map.translate(cam.position.x,cam.position.z);map.rotate(-yaw);map.beginPath();map.moveTo(0,-6);map.lineTo(4.3,4);map.lineTo(0,2);map.lineTo(-4.3,4);map.closePath();map.strokeStyle='#31503d';map.lineWidth=1.4;map.fillStyle='#fff9b4';map.fill();map.stroke();map.restore()}
+  function hud(){ $('score').textContent=String(score).padStart(4,'0');$('kills').textContent=String(kills).padStart(2,'0');$('left').textContent=String(enemies.length).padStart(2,'0');$('hp').textContent=Math.ceil(hp);$('hpbar').style.width=hp+'%';$('hpbar').classList.toggle('low',hp<33);const seconds=Math.max(0,Math.ceil(elapsed<25?25-elapsed:115-elapsed));$('zoneLabel').textContent=elapsed<25?'首轮缩圈':elapsed<115?'缩圈中':'最终圈';$('timer').textContent=elapsed>=115?'·':`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;}
+  function reset(){for(const e of [...enemies])dropRobot(e);for(const o of shots.splice(0))scene.remove(o.p);for(const o of sparks.splice(0))scene.remove(o.p);cam.position.set(0,eye,24);yaw=pitch=0;rotate(0,0);hp=100;kills=score=elapsed=delay=kick=hitTime=damage=msg=0;radius=70;ring.scale.set(radius,radius,1);wall.scale.set(radius,4.8,radius);$('notice').hidden=true;$('marker').classList.remove('on');$('damage').style.opacity=0;for(let i=0;i<count;i++){let [x,z]=initial[i]||[0,0];if(i>=initial.length||blocked(x,z,.65)){do{const a=rand(0,Math.PI*2),r=rand(24,65);x=Math.sin(a)*r;z=Math.cos(a)*r}while(blocked(x,z,.75)||Math.hypot(x,z-24)<13||enemies.some(e=>Math.hypot(x-e.root.position.x,z-e.root.position.z)<3))}robot(x,z,i)}hud();updateMap();scene.updateMatrixWorld(true)}
+  function tick(t){const dt=Math.min(.045,(t-last)/1000);last=t;if(mode==='play'){elapsed+=dt;delay=Math.max(0,delay-dt);kick=Math.max(0,kick-dt*7);damage=Math.max(0,damage-dt*2.7);hitTime-=dt;msg-=dt;if(msg<=0)$('notice').hidden=true;if(hitTime<=0)$('marker').classList.remove('on');
+    radius=70-54*clamp((elapsed-25)/90,0,1);ring.scale.set(radius,radius,1);wall.scale.set(radius,4.8,radius);
+    move(dt);if(Math.hypot(cam.position.x,cam.position.z)>radius){damagePlayer((elapsed<115?7:11)*dt,true);if(msg<.8)msgShow('圈外 · 快回到蓝色安全区',true)}
+    updateBots(dt);effects(dt);if(hp<=0)end(false);if(mode==='play'&&(mouseFire||touchFire!==null))fire();$('damage').style.opacity=damage;mapClock-=dt;if(mapClock<=0){mapClock=.10;hud();updateMap()}
+  }blaster.position.set(.30+Math.sin(elapsed*7)*.006,-.24,-.64+kick*.104);blaster.rotation.x=kick*.14;muzzle.visible=mode==='play'&&kick>.66;renderer.render(scene,cam);requestAnimationFrame(tick)}
+  function clearInput(){keys.clear();mouseFire=false;touchFire=drag=lookTouch=joy=null;jx=jy=0;$('stick').style.transform='';$('fire').classList.remove('pressed')}
+  function capture(){if(touch||!canvas.requestPointerLock||document.pointerLockElement===canvas)return;try{const result=canvas.requestPointerLock();result?.catch?.(()=>{})}catch{}}
+  function release(){if(document.pointerLockElement===canvas)document.exitPointerLock?.()}
+  function overlay(title,sub,desc,btn){$('title').textContent=title;$('sub').textContent=sub;$('desc').textContent=desc;$('start').textContent=btn;$('overlay').hidden=false}
+  function pause(){if(mode!=='play')return;mode='pause';clearInput();release();overlay('稍作休息','演习暂停 / PAUSED','进度已暂停。准备好后，继续草甸巡逻。','继续演习')}
+  function end(won){mode='end';clearInput();release();hud();overlay(won?'草甸清场！':'演习结束',won?'巡逻成功 / CLEAR':'巡逻结算 / RESULTS',`击败 ${kills} / ${count} · 获得 ${score} 分。${won?'今天的草甸又安静了。':'下次可以多借助掩体，留意右上角的安全区。'}`,'再来一局')}
+  $('start').addEventListener('click',()=>{unlockAudio();if(mode!=='pause')reset();mode='play';$('overlay').hidden=true;$('hud').hidden=false;capture()});
+  $('lock').addEventListener('click',()=>{if(mode==='play'){if(document.pointerLockElement===canvas)release();else capture()}});$('touchPause').addEventListener('click',pause);
+  document.addEventListener('pointerlockchange',()=>{$('lock').textContent=document.pointerLockElement===canvas?'释放鼠标':'锁定鼠标';mouseFire=false;drag=null});
+  document.addEventListener('pointerlockerror',()=>{if(mode==='play')msgShow('鼠标锁定不可用，可拖动瞄准')});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('blur',clearInput);
+  addEventListener('keydown',e=>{if(e.code==='Escape'&&mode==='play'&&!e.repeat){if(document.pointerLockElement===canvas)release();else pause();return}if(e.code==='KeyM'&&!e.repeat){mute=!mute;if(mode==='play')msgShow(mute?'音效关闭':'音效开启');return}if(mode==='play'&&input.has(e.code)){keys.add(e.code);e.preventDefault()}});
+  addEventListener('keyup',e=>keys.delete(e.code));
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  canvas.addEventListener('pointerdown',e=>{if(mode!=='play')return;if(e.pointerType==='touch'){touchUI(true);if(e.clientX>=innerWidth*.36&&lookTouch===null){lookTouch={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)}return}if(e.button===0){mouseFire=true;fire()}if(document.pointerLockElement!==canvas&&(e.button===0||e.button===2)&&drag===null){drag=e.pointerId;canvas.setPointerCapture(e.pointerId)}});
+  canvas.addEventListener('pointermove',e=>{if(mode==='play'&&e.pointerType==='touch'&&lookTouch?.id===e.pointerId){rotate((e.clientX-lookTouch.x)*1.58,(e.clientY-lookTouch.y)*1.58);lookTouch.x=e.clientX;lookTouch.y=e.clientY}});
+  addEventListener('mousemove',e=>{if(mode==='play'&&(document.pointerLockElement===canvas||drag!==null))rotate(e.movementX,e.movementY)});
+  function pointerEnd(e){if(lookTouch?.id===e.pointerId)lookTouch=null;if(drag===e.pointerId)drag=null;if(e.pointerType==='mouse'&&(e.button===0||e.type==='pointercancel'||e.type==='lostpointercapture'))mouseFire=false}
+  addEventListener('pointerup',pointerEnd);addEventListener('pointercancel',pointerEnd);canvas.addEventListener('lostpointercapture',pointerEnd);
+  const pad=$('touchpad'),fireBtn=$('fire');
+  function joystick(e){const r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,max=r.width*.31,s=Math.max(max,Math.hypot(x,y));jx=x/s;jy=y/s;$('stick').style.transform=`translate(${jx*max}px,${jy*max}px)`}
+  pad.addEventListener('pointerdown',e=>{if(mode==='play'&&joy===null){joy=e.pointerId;pad.setPointerCapture(joy);joystick(e)}});pad.addEventListener('pointermove',e=>{if(joy===e.pointerId)joystick(e)});
+  fireBtn.addEventListener('pointerdown',e=>{if(mode==='play'&&touchFire===null){touchFire=e.pointerId;fireBtn.setPointerCapture(touchFire);fireBtn.classList.add('pressed');fire()}});
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){pad.addEventListener(type,e=>{if(joy===e.pointerId){joy=null;jx=jy=0;$('stick').style.transform=''}});fireBtn.addEventListener(type,e=>{if(touchFire===e.pointerId){touchFire=null;fireBtn.classList.remove('pressed')}})}
+  reset();requestAnimationFrame(tick);$('start').disabled=false;$('start').textContent='开始巡逻 →';$('foot').textContent='单人本地演习 · Web Audio 实时音效 · M 静音';
+}
+</script>
+</body>
+</html>
